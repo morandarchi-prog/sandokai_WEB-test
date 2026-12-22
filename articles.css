@@ -1,1 +1,71 @@
-.article-intro{padding-block:60px 44px}.article-intro h1{font-size:clamp(48px,7vw,90px);letter-spacing:-.04em}.article-list{padding-block:12px 60px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.article-list article{border-top:1px solid var(--line);padding-top:24px}.article-list h2{font-size:32px}.article-list img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;margin-bottom:24px}.article-body{max-width:780px;padding-block:36px 60px;overflow-wrap:anywhere}.article-body h1{font-size:clamp(36px,5.5vw,64px);letter-spacing:-.035em}.article-body h2{font-size:32px;margin-top:40px}.article-body h3{font-size:25px;margin-top:28px}.article-body p,.article-body blockquote{white-space:pre-line}.article-body blockquote{border-left:2px solid var(--line);margin-inline:0;padding-left:24px;color:var(--muted)}.article-body img{max-width:100%;height:auto}.article-body figure{margin-inline:0}.translation-notice{padding:16px;border:1px solid var(--line);font-size:16px}.article-related{display:flex;gap:28px;flex-wrap:wrap;padding-bottom:40px}.article-related a{min-height:44px;display:inline-flex;align-items:center}@media(max-width:580px){.article-list{grid-template-columns:1fr}.article-intro{padding-top:40px}}
+/* Articles — shared with styles.css */
+.article-intro { padding-block:clamp(42px,6vw,86px) 52px }
+.article-intro h1, .article-body h1 {
+  font-size:clamp(42px,7vw,90px);
+  line-height:1.04;
+  letter-spacing:-.042em;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  margin-bottom:26px;
+}
+.article-intro .lead { max-width:48ch; font-size:clamp(21px,2.2vw,29px) }
+.translation-notice {
+  font-size:16px;
+  border-left:2px solid var(--line);
+  padding-left:16px;
+  max-width:68ch;
+  margin:24px 0 0;
+}
+.article-list { padding-bottom:48px }
+.article-list article {
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px 64px;
+  padding-block:32px 38px;
+  position:relative;
+}
+.byline { font-size:15px; color:var(--muted); line-height:1.5; margin:0 }
+.byline time { white-space:nowrap }
+.byline [aria-hidden] { padding:0 .35em }
+.article-list .byline { grid-column:1/-1 }
+.article-list h2 { font-size:clamp(27px,2.65vw,38px); margin:0; text-wrap:balance }
+.article-list h2 a { text-decoration:none; display:block; padding-right:36px }
+.article-list h2 a::after { content:""; position:absolute; inset:0 }
+.article-list h2 span { position:absolute; margin-left:12px; font-size:.72em }
+.article-list h2 a:is(:hover,:focus-visible) { text-decoration:underline; text-decoration-thickness:1px }
+.article-list article>p:last-child { max-width:48ch; margin:0 }
+.article-body { max-width:750px; padding-block:30px 64px; overflow-wrap:anywhere }
+.article-body .back { margin-bottom:32px }
+.article-body .back:hover { text-decoration:underline }
+.article-body h1 { font-size:clamp(36px,5.2vw,66px) }
+.article-body header { padding-bottom:32px; border-bottom:1px solid var(--line); margin-bottom:36px }
+.prose { font-size:clamp(18px,1.6vw,20px); line-height:1.68 }
+.prose p, .prose li { color:#e6effa }
+.prose a, .translation-notice a { color:white }
+.prose h2 { margin:1.6em 0 .65em; font-size:clamp(26px,3vw,34px) }
+.prose h3 { font-size:24px }
+.prose ul { padding-left:1.1em }
+.prose blockquote { border-left:2px solid var(--line); padding-left:1.2em; margin-inline:0 }
+.prose figure { margin:36px 0 }
+.prose img { max-width:100%; height:auto; display:block; margin:auto }
+.prose figcaption { font:italic 15px/1.5 Arial,sans-serif; color:var(--muted); margin-top:12px; text-align:center }
+.verse { width:fit-content; max-width:100%; overflow:auto; margin:2em auto; font:clamp(12px,3.3vw,23px)/1.6 serif; letter-spacing:.05em; white-space:pre }
+.reading-nav, .article-related { border-top:1px solid var(--line); display:flex; gap:20px 36px; align-items:center; padding-top:24px; margin-top:54px }
+.reading-nav { justify-content:space-between; font-size:17px }
+.reading-nav a, .article-related a { padding-block:10px; text-decoration:none; min-height:44px }
+.reading-nav a:hover, .article-related a:hover { text-decoration:underline }
+.reading-nav a:last-child { max-width:55%; text-align:right }
+.reading-nav small { display:block; color:var(--muted) }
+.article-related { margin-top:0; padding-block:26px; flex-wrap:wrap }
+.article-related>span { font-size:15px; color:var(--muted); margin-right:auto }
+.article-related a { font-size:26px }
+@media(max-width:760px) {
+  .article-list article { grid-template-columns:1fr; gap:12px; padding-block:26px }
+  .article-intro, .article-list, .article-body { padding-bottom:36px }
+  .article-related { gap:0 28px }
+  .article-related>span { width:100% }
+  .reading-nav { flex-direction:column; align-items:flex-start; gap:4px }
+  .reading-nav a:last-child { text-align:left; max-width:none }
+  .article-body .back { margin-bottom:22px }
+}

@@ -44,35 +44,28 @@ class GitHubArticlesTests(unittest.TestCase):
                 self.assertEqual(sum(t=='a' and a.get('href')=='articles.html' for t,a in tags),1)
                 self.assertEqual(sum(t=='meta' and a.get('name')=='robots' for t,a in tags),1)
 
-    def test_pages_url_override_does_not_change_netlify_or_cms_settings(self):
+    def test_pages_url_override_does_not_change_netlify_settings(self):
         config=self.root/'site.config.json'
-        cms=self.root/'admin/config.yml'
-        before=config.read_bytes(),cms.read_bytes()
+        before=config.read_bytes()
         with patch.dict(os.environ,{'SANDOKAI_SITE_URL':'https://morandarchi-prog.github.io/sandokai_WEB-test'}):
             out=builder.build(self.root)
             tags=Tags((out/'articles.html').read_text(encoding='utf-8')).tags
             self.assertIn(('link',{'rel':'canonical','href':'https://morandarchi-prog.github.io/sandokai_WEB-test/articles.html'}),tags)
-        self.assertEqual((config.read_bytes(),cms.read_bytes()),before)
+        self.assertEqual((config.read_bytes()),before)
         with patch.dict(os.environ):
             os.environ.pop('SANDOKAI_SITE_URL',None)
             out=builder.build(self.root)
             expected=json.loads(config.read_text(encoding='utf-8'))['url']+'articles.html'
             self.assertIn(('link',{'rel':'canonical','href':expected}),Tags((out/'articles.html').read_text(encoding='utf-8')).tags)
 
-    def test_unpublishing_ignores_stale_tracked_html_snapshots(self):
-        files=sorted((self.root/'content/articles').glob('*.json'))
-        file=next(p for p in files if json.loads(p.read_text(encoding='utf-8')).get('published'))
-        item=json.loads(file.read_text(encoding='utf-8'))
-        for prefix in ['articles','en/articles']:
-            stale=self.root/prefix/(item['slug']+'.html')
-            stale.parent.mkdir(parents=True,exist_ok=True)
-            stale.write_text('<p>Stale snapshot must not be published</p>',encoding='utf-8')
-        item['published']=False
-        file.write_text(json.dumps(item),encoding='utf-8')
+    def test_html_edits_reach_output(self):
+        article=next((self.root/'articles').glob('*.html'))
+        updated=article.read_text(encoding='utf-8').replace('</article>','<p>Edited HTML</p></article>')
+        article.write_text(updated,encoding='utf-8')
         out=builder.build(self.root)
-        for prefix in ['','en/']:
-            self.assertFalse((out/prefix/'articles'/(item['slug']+'.html')).exists())
-            self.assertNotIn('articles/'+item['slug']+'.html',(out/(prefix+'articles.html')).read_text(encoding='utf-8'))
+        result=(out/'articles'/article.name).read_text(encoding='utf-8')
+        self.assertIn('<p>Edited HTML</p>',result)
+        self.assertEqual(article.read_text(encoding='utf-8'),updated)
 
 if __name__=='__main__':
     unittest.main()

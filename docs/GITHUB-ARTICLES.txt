@@ -1,42 +1,48 @@
-ARTICLES FR/EN — SOURCES ET PUBLICATION
+SANDOKAI — ARTICLES EN HTML
 
-Les pages index.html, iaido.html, jodo.html et leurs équivalents dans en/ sont
-désormais les sources utilisées pour générer le site. Les modifications du site
-en cours de montage dans main sont donc reprises par Netlify ET GitHub Pages.
-Les anciens gabarits templates/pages/ sont conservés mais ne sont plus utilisés.
+INSTALLATION SUR LE DÉPÔT DE TEST
 
-Les articles sont rédigés dans Decap et enregistrés dans content/articles/*.json.
-Ne pas modifier directement les HTML de articles/ et en/articles/ : ces fichiers
-constituent un aperçu figé fourni lors de l’intégration. Le site publié par le
-workflow reconstruit les pages à partir des JSON à chaque modification de main.
-Une dépublication supprime ainsi la page du nouveau résultat, même si l’ancienne
-copie HTML est encore présente dans le dépôt.
+Décompresser le ZIP. Dans GitHub, ouvrir la racine de sandokai_WEB-test.
+Choisir Add file puis Upload files. Glisser le contenu du dossier décompressé
+en une seule fois, en incluant les sous-dossiers. Vérifier que articles.html
+se trouve au même niveau que index.html. Valider avec Commit changes.
 
-Le workflow .github/workflows/pages.yml construit uniquement le dossier _site/,
-puis publie ce dossier dans GitHub Pages. Dans Settings > Pages > Source,
-sélectionner GitHub Actions. La publication se déclenche lors d’une modification
-de main ou depuis Actions > Publier le site FR-EN sur GitHub Pages > Run workflow.
-Le workflow ne publie pas depuis une autre branche.
+Cette mise à jour utilise les images, les polices, les styles communs et les
+workflows déjà présents. Les dix autres pages sont fournies uniquement pour
+harmoniser l’ordre du menu. Base du dépôt au moment de la préparation
+25fe7bc4f80d77773a2f064800afd459c80cc532
+Si des pages ont changé depuis, reporter les changements de menu uniquement.
 
-Les adresses de GitHub Pages sont obtenues auprès de GitHub au moment du build.
-SANDOKAI_SITE_URL surcharge l’adresse uniquement pour cette construction.
-site.config.json et admin/config.yml conservent leurs réglages Netlify existants.
-Ne pas y remplacer l’adresse Netlify par l’adresse GitHub Pages.
+Le déploiement reprend les pages HTML directement. Il ajoute les métadonnées
+de l’hébergeur sans modifier les textes. L’éditeur est désactivé et son ancienne
+adresse renvoie au sommaire si la racine est servie directement. Le dossier
+admin est exclu du déploiement automatisé. Les anciens fichiers JSON peuvent
+rester dans le dépôt comme archives. Aucune suppression n’est nécessaire.
 
-Netlify continue de publier _site/ avec sa commande de construction actuelle.
-Decap reste accessible sur https://strong-frangipane-a8f10f.netlify.app/admin/
-et enregistre sur main. Aucun nouveau secret ni fournisseur OAuth n’est nécessaire.
-La protection d’accès Netlify reste propre à Netlify; GitHub Pages peut être public.
+MODIFIER UN TEXTE
 
-Le mode production reste false. Les pages servies restent noindex,nofollow,
-les traductions non approuvées conservent leur avis provisoire et le sitemap vide
-est intentionnel. Le raccordement du domaine officiel reste une étape séparée.
+Ouvrir articles/nom-du-texte.html et en/articles/nom-du-texte.html.
+Le texte se trouve entre les commentaires de début et de fin. Utiliser
+<p> pour un paragraphe et <h2> pour un intertitre. Conserver le codage UTF-8.
+Reporter les changements de titre et de résumé dans les deux sommaires.
 
-Sous Windows, utiliser Python en mode UTF-8 :
-  python -X utf8 -m unittest discover -s tests -v
-  python -X utf8 tools/build.py
+AJOUTER UN ARTICLE
 
-Le générateur ne réécrit pas les six pages source. Il reconstruit seulement
-le dossier _site de ce projet et refuse un dossier de sortie différent.
-Le nettoyage gère l’attribut lecture seule parfois copié depuis Windows/OneDrive.
-Ne pas stocker de fichiers originaux ou de travail dans _site/.
+1. Copier articles/sandokai.html et en/articles/sandokai.html sous un même
+   nouveau nom dans chaque dossier, en minuscules, sans accents, avec tirets.
+2. Remplacer sandokai.html par le nouveau nom dans les deux copies. Adapter
+   le titre de l’onglet, la description, l’auteur, le titre visible, la date,
+   le texte et la suggestion de lecture. Le lien de langue vise le même
+   article dans l’autre langue. Vérifier aussi le lien vers le texte original.
+3. Dans articles.html et en/articles.html, dupliquer un bloc <article> entier.
+   Adapter son lien, son titre, sa date, son auteur et son résumé.
+4. Vérifier les liens Français et English, les deux sommaires et les images.
+   Déposer ensemble les quatre fichiers. Aucun éditeur ou JSON à maintenir.
+
+AVANT LA DIFFUSION OFFICIELLE
+
+Le dépôt reste en mode test, sans indexation. Après validation de chaque texte
+anglais, retirer le paragraphe de classe translation-notice correspondant.
+Lorsque tous les textes sont approuvés, retirer aussi celui du sommaire anglais.
+Le déploiement officiel refuse les avis provisoires. Pour la migration finale,
+configurer le domaine définitif et valider les réglages de production séparément.
