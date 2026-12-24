@@ -48,3 +48,70 @@
 .contact-practice>a{display:inline-block;font-size:16px;min-height:44px;padding-block:8px}
 @media(max-width:850px){.contact-columns{gap:36px}}
 @media(max-width:580px){.contact-columns{grid-template-columns:1fr;gap:36px}.contact>.eyebrow{margin-bottom:24px}.contact-columns h2{font-size:32px}}
+
+/* Bandeau commun. La marge compense exactement la hauteur perdue au
+   défilement, pour garder le contenu à la même place dans la page. */
+.has-sticky-header {
+  --header-full: calc(260px / 3.1 + 45px);
+  --header-small: 72px;
+  --header-size: var(--header-full);
+  scroll-padding-top: 0;
+}
+/* Les liens du bandeau sont déjà visibles, même au milieu d'un article. */
+.has-sticky-header :is(main, footer) :is([id], a, button, summary, [tabindex], input, textarea, select) {
+  scroll-margin-top: calc(var(--header-small) + 14px);
+}
+.has-sticky-header.is-scrolled { --header-size: var(--header-small); }
+.has-sticky-header #content { scroll-margin-top: var(--header-full); }
+.has-sticky-header .site-header {
+  position: sticky;
+  top: 0;
+  height: var(--header-size);
+  margin-bottom: calc(var(--header-full) - var(--header-size));
+  padding-block: 0;
+  background: #012F6A;
+  z-index: 5;
+}
+.is-scrolled .site-header .logo-window { width: 155px; }
+.has-sticky-header .menu nav {
+  max-height: calc(100vh - var(--header-size) - 24px);
+  max-height: calc(100dvh - var(--header-size) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.has-sticky-header .menu nav a:focus-visible { outline-offset: -2px; }
+.languages .lang-full { color: inherit; }
+.languages .lang-short { display: none; }
+@media (max-width: 850px) {
+  .has-sticky-header { --header-full: calc(205px / 3.1 + 45px); }
+}
+@media (max-width: 580px) {
+  .has-sticky-header {
+    --header-full: calc(220px / 3.1 + 89px);
+    --header-small: 60px;
+  }
+  .has-sticky-header .site-header { justify-content: center; }
+  .has-sticky-header:not(.is-scrolled) .site-header { padding-bottom: 4px; }
+  .is-scrolled .site-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .is-scrolled .brand { min-width: 0; flex-shrink: 1; }
+  .is-scrolled .site-header .logo-window { width: min(34vw, 136px); max-width: 100%; margin: 0; }
+  .is-scrolled .header-actions { flex-shrink: 0; gap: clamp(10px, 4vw, 24px); }
+  .is-scrolled .languages { gap: 3px; }
+  .is-scrolled .languages a { min-width: 32px; justify-content: center; }
+  .is-scrolled .languages .lang-full { display: none; }
+  .is-scrolled .languages .lang-short { display: inline; color: inherit; }
+  .is-scrolled .menu summary { gap: 9px; font-size: 16px; }
+  .is-scrolled .menu nav { top: calc(100% + 6px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .has-sticky-header .site-header {
+    transition: height .2s ease, margin-bottom .2s ease;
+  }
+  .has-sticky-header .logo-window { transition: width .2s ease; }
+}
+
