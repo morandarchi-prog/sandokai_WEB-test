@@ -68,6 +68,10 @@ def build(root=ROOT, out=None):
             data['about'] = org
         alternate = {'fr': other if lang == 'en' else path, 'en': other if lang == 'fr' else path}
         tags = f'<meta name="robots" content="{robot}"><link rel="canonical" href="{esc(absolute(path))}">'
+        # Favicon local : chemin relatif à la page, compatible test et domaine final.
+        favicon_prefix = '../' * path.count('/') + 'assets/'
+        for size in (32, 192):
+            tags += f'<link rel="icon" type="image/png" sizes="{size}x{size}" href="{favicon_prefix}favicon-{size}x{size}.png">'
         for code, target in alternate.items():
             tags += f'<link rel="alternate" hreflang="{code}-CA" href="{esc(absolute(target))}">'
         tags += f'<link rel="alternate" hreflang="x-default" href="{esc(absolute(alternate["fr"]))}">'
