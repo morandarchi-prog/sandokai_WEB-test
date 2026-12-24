@@ -40,7 +40,7 @@ def build(root=ROOT, out=None):
         shutil.rmtree(out, onerror=writable_output)
     out.mkdir(parents=True)
     shutil.copytree(root / 'assets', out / 'assets')
-    for name in ['styles.css', 'script.js', 'articles.css', 'pages.css']:
+    for name in ['styles.css', 'script.js', 'articles.css', 'pages.css', 'real-genest.css']:
         shutil.copy2(root / name, out / name)
     (out / '.nojekyll').write_text('', encoding='utf-8')
     paths = []
@@ -84,7 +84,7 @@ def build(root=ROOT, out=None):
         raise ValueError('Une version française et une version anglaise sont requises pour chaque article.')
     for lang in ['fr', 'en']:
         prefix = '' if lang == 'fr' else 'en/'
-        pages = ['index.html', 'iaido.html', 'jodo.html', 'faq.html', 'articles.html',
+        pages = ['index.html', 'iaido.html', 'jodo.html', 'faq.html', 'articles.html', 'real-genest.html',
                  'apropos.html' if lang == 'fr' else 'about.html']
         pages += ['articles/' + name for name in sorted(article_names)]
         for page in pages:
