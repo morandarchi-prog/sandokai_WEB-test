@@ -1,0 +1,66 @@
+.bio{--space:clamp(32px,4.8vw,68px)}
+.bio figure{margin:0}
+.bio img{display:block;width:100%;height:auto}
+.bio figcaption{color:var(--muted);font-size:14px;line-height:1.45;font-style:italic;margin-top:10px}
+.bio .back{margin-bottom:clamp(18px,2.6vw,36px)}
+.bio-intro,.chapter{display:grid;align-items:start;gap:var(--space)}
+.bio-intro{grid-template-columns:minmax(0,1fr) min(26%,278px);align-items:center}
+.bio-intro .lead{max-width:41ch;font-size:clamp(22px,2.25vw,30px)}
+.bio .detail-subtitle{font-size:clamp(21px,2.1vw,29px);line-height:1.32;margin:0 0 24px}
+.bio h1{font-size:clamp(46px,7.7vw,106px);line-height:1.04;margin-bottom:15px}
+.bio .eyebrow{margin-bottom:16px}
+.chapter,.mentors,.bio-links{border-top:1px solid var(--line);padding-block:var(--space)}
+.chapter{grid-template-columns:0.8fr 1.45fr}
+.bio h2{font-size:clamp(29px,3vw,42px);line-height:1.13;letter-spacing:-.025em;margin:0;max-width:19ch;text-wrap:balance}
+.bio .chapter p:last-child,.teachers article>div>p:last-child{margin-bottom:0}
+.chapter>div{max-width:62ch}
+.mentors h2{max-width:none}
+.bio .homage{margin:26px 0 38px}
+.homage blockquote{margin:0;font-size:clamp(21px,2.15vw,28px);line-height:1.42;max-width:55ch}
+.homage blockquote p{color:white;margin:0}
+.bio .homage figcaption{font-style:normal;font-size:16px}
+.teachers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px var(--space)}
+.teachers article{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:start;gap:clamp(18px,2vw,30px);border-top:1px solid var(--line);padding-top:28px}
+.teachers h3{font-size:clamp(23px,2.15vw,29px);letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}
+.teachers p{font-size:17px;line-height:1.52}
+.teachers .art{font-size:14px;color:#fff;margin-bottom:12px}
+.bio .award-images{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px}
+.award-images figure{max-width:326px}
+.bio-links{display:flex;gap:24px 48px;flex-wrap:wrap;align-items:center;padding-block:28px 46px}
+.bio-links>span{font-size:14px;color:var(--muted);margin-right:auto}
+.bio-links a{font-size:24px;text-decoration:none}
+.bio-links a:hover,.bio a.back:hover{text-decoration:underline}
+@media(max-width:990px){
+.teachers{grid-template-columns:1fr;gap:26px}
+.teachers article{grid-template-columns:min(30%,170px) 1fr;gap:26px}
+.teachers article p{max-width:52ch}
+.chapter{grid-template-columns:.65fr 1.35fr}
+}
+@media(max-width:740px){
+.chapter{grid-template-columns:1fr;gap:20px}
+.bio h2{max-width:none}
+.bio-intro{grid-template-columns:1fr min(34%,165px);gap:22px}
+.bio-intro>div{display:contents}
+.bio-intro .identity{grid-area:1/1}
+.bio-intro img{grid-area:1/2}
+.bio-intro .lead{grid-column:1/-1}
+.bio-intro .detail-subtitle{margin:0;font-size:19px}
+.bio h1{font-size:clamp(43px,8.9vw,60px)}
+.bio .eyebrow{margin-bottom:10px}
+.bio-links{gap:12px 26px}
+.bio-links>span{flex-basis:100%}
+.bio-links a{font-size:21px}
+}
+@media(max-width:540px){
+.bio .award-images{grid-template-columns:1fr}
+.teachers article{grid-template-columns:34% 1fr;gap:16px;align-items:center}
+.teachers article>div{display:contents}
+.teachers article p:last-child{grid-column:1/-1}
+.teachers article .art{margin:0}
+.bio figcaption{font-size:13px}
+.bio-intro{gap:18px 12px}
+.bio-intro .detail-subtitle{font-size:17px}
+.bio .lead{font-size:21px}
+}
+@media(max-width:360px){.bio h1{font-size:39px}.bio-links a{font-size:19px}.teachers h3{font-size:21px}}
+
